@@ -2,6 +2,7 @@ import cli.ArgsParser;
 import cli.ParsedArgs;
 import org.apache.commons.cli.ParseException;
 
+import java.math.BigDecimal;
 import java.nio.file.Path;
 
 public class Main {
@@ -16,6 +17,7 @@ public class Main {
                 return;
             }
 
+            System.out.println(new BigDecimal("+.32"));
             System.out.println("Output path: " + parsed.getOutputPath());
             System.out.println("Prefix: " + parsed.getPrefix());
             System.out.println("Append mode: " + parsed.isAppendMode());
