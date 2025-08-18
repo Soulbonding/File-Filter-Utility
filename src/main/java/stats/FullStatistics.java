@@ -62,7 +62,7 @@ public class FullStatistics extends Statistics {
         if (string.length() > longestStringSize) {
             longestStringSize = string.length();
         }
-        if (string.length() < shortestStringSize) {
+        if (string.length() < shortestStringSize || countString == 0) {
             shortestStringSize = string.length();
         }
     }
