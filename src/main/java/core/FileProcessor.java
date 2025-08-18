@@ -1,21 +1,18 @@
 package core;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 public class FileProcessor {
-    public void processFiles(List<Path> inputFiles) {
-        for (Path path : inputFiles) {
-            if (!Files.exists(path) || !Files.isRegularFile(path)) {
-                System.out.println("Error: Input file does not exist or is not a regular file. Provided path: " + path);
-                continue;
-            }
-            processFile(path);
-        }
+    private final Path file;
+
+    public FileProcessor(Path file) {
+        this.file = file;
     }
 
-    public void processFile(Path inputFile) {
-
+    public List<String> readLines() throws IOException {
+        return Files.readAllLines(file);
     }
 }

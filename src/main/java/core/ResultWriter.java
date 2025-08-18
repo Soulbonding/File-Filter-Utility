@@ -1,0 +1,49 @@
+package core;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+
+public class ResultWriter {
+    private final Path outputPath;
+    private final String prefix;
+    private final boolean appendMode;
+
+    public ResultWriter(Path outputPath, String prefix, boolean appendMode) {
+        this.outputPath = outputPath;
+        this.prefix = prefix;
+        this.appendMode = appendMode;
+    }
+
+    public void write(String line, Class<?> type) throws IOException {
+        String suffix = getSuffix(type);
+        if (suffix == null) {
+            return;
+        }
+
+        Path finalPath = outputPath.resolve(prefix + suffix);
+        String toWrite = line + System.lineSeparator();
+
+        if (appendMode) {
+            Files.write(finalPath, toWrite.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } else {
+            Files.write(finalPath, toWrite.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND); // Без append пока не сделал
+        }
+    }
+
+    private String getSuffix(Class<?> type) {
+        if (type.equals(BigInteger.class)) {
+            return "integers.txt";
+        }
+        if (type.equals(BigDecimal.class)) {
+            return "floats.txt";
+        }
+        if (type.equals(String.class)) {
+            return "strings.txt";
+        }
+        return null;
+    }
+}

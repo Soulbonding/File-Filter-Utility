@@ -6,3 +6,4 @@ out/
 # Maven
 target/
 .mvn
+dependency-reduced-pom.xml
