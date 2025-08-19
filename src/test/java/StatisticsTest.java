@@ -11,19 +11,19 @@ public class StatisticsTest {
     void testStats() {
         Statistics stats = new Statistics();
 
-        stats.updateLong(new BigInteger("3213"));
-        assertEquals(1, stats.getCountLong());
-        assertEquals(0, stats.getCountDouble());
+        stats.updateStats("3213");
+        assertEquals(1, stats.getCountInteger());
+        assertEquals(0, stats.getCountFloat());
         assertEquals(0, stats.getCountString());
 
-        stats.updateString("+-232");
-        assertEquals(1, stats.getCountLong());
-        assertEquals(0, stats.getCountDouble());
+        stats.updateStats("+-232");
+        assertEquals(1, stats.getCountInteger());
+        assertEquals(0, stats.getCountFloat());
         assertEquals(1, stats.getCountString());
 
-        stats.updateDouble(new BigDecimal(".32"));
-        assertEquals(1, stats.getCountLong());
-        assertEquals(1, stats.getCountDouble());
+        stats.updateStats(".32");
+        assertEquals(1, stats.getCountInteger());
+        assertEquals(1, stats.getCountFloat());
         assertEquals(1, stats.getCountString());
     }
 }

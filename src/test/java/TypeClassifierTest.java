@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class TypeClassifierTest {
     @Nested
-    class BigIntegerTests {
+    class IntegerTests {
         @Test
         void testPositive() {
             assertEquals(BigInteger.class, TypeClassifier.getType("1234567890123456789"));
@@ -24,7 +24,7 @@ public class TypeClassifierTest {
     }
 
     @Nested
-    class BigDecimalTests {
+    class FloatTests {
         @Test
         void testPositive() {
             assertEquals(BigDecimal.class, TypeClassifier.getType("3.1415"));

@@ -18,7 +18,8 @@ public class ResultWriter {
         this.appendMode = appendMode;
     }
 
-    public void write(String line, Class<?> type) throws IOException {
+    public void write(String line) throws IOException {
+        Class<?> type = TypeClassifier.getType(line);
         String suffix = getSuffix(type);
         if (suffix == null) {
             return;

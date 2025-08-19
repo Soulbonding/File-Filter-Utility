@@ -1,70 +1,47 @@
 package core;
 
-import cli.ArgsParser;
-import cli.ParsedArgs;
+import cli.ArgsProcessor;
 import stats.FullStatistics;
 import stats.Statistics;
-import stats.StatisticsCollector;
-
-import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
-        ArgsParser parser = new ArgsParser();
-        ParsedArgs parsed;
-
         try {
-            parsed = parser.parse(args);
-            if (parsed.getInputFiles().isEmpty()) {
+            ArgsProcessor parser = new ArgsProcessor(args);
+            if (parser.getInputFiles().isEmpty()) {
                 System.out.println("No input files");
                 return;
             }
 
             Statistics stats = null;
-            if (parsed.isShortStatistics()) {
+            if (parser.isShortStatistics()) {
                 stats = new Statistics();
             }
-            if (parsed.isFullStatistics()) {
+            if (parser.isFullStatistics()) {
                 stats = new FullStatistics();
             }
 
-            ResultWriter writer = new ResultWriter(parsed.getOutputPath(), parsed.getPrefix(), parsed.isAppendMode());
+            ResultWriter writer = new ResultWriter(parser.getOutputPath(), parser.getPrefix(), parser.isAppendMode());
 
-            for (Path inputFIle : parsed.getInputFiles()) {
+            for (Path inputFIle : parser.getInputFiles()) {
                 FileProcessor fp = new FileProcessor(inputFIle);
                 for (String line : Files.readAllLines(inputFIle)) {
-                    Class<?> type = TypeClassifier.getType(line);
-                    writer.write(line, type);
+                    writer.write(line);
                     if (stats != null) {
-                        updateStats(stats, line, type);
+                        stats.updateStats(line);
                     }
                 }
             }
 
             if (stats != null) {
-                String summary;
-                if (stats instanceof FullStatistics) {
-                    summary = StatisticsCollector.getLongStatistics((FullStatistics) stats);
-                } else {
-                    summary = StatisticsCollector.getShortStatistics(stats);
-                }
+                String summary = stats.getSummary();
                 System.out.println(summary);
             }
+
         } catch (Exception e) {
             e.printStackTrace();
-        }
-    }
-
-    private static void updateStats(Statistics stats, String line, Class<?> type) { // Перенести в метод класса Statistics
-        if (type.equals(BigInteger.class)) {
-            stats.updateLong(new BigInteger(line));
-        } else if (type.equals(BigDecimal.class)) {
-            stats.updateDouble(new BigDecimal(line));
-        } else if (type.equals(String.class)) {
-            stats.updateString(line);
         }
     }
 }

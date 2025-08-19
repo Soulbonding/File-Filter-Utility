@@ -5,13 +5,13 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 
 public class FullStatistics extends Statistics {
-    private BigInteger maxLong;
-    private BigInteger minLong;
-    private BigInteger sumLong;
+    private BigInteger maxInteger;
+    private BigInteger minInteger;
+    private BigInteger sumInteger;
 
-    private BigDecimal maxDouble;
-    private BigDecimal minDouble;
-    private BigDecimal sumDouble;
+    private BigDecimal maxFloat;
+    private BigDecimal minFloat;
+    private BigDecimal sumFloat;
 
     private int longestStringSize;
     private int shortestStringSize;
@@ -21,43 +21,43 @@ public class FullStatistics extends Statistics {
     }
 
     @Override
-    public void updateLong(BigInteger value) {
-        super.updateLong(value);
-        if (maxLong == null) {
-            maxLong = value;
-            minLong = value;
-            sumLong = value;
+    protected void updateInteger(BigInteger value) {
+        super.updateInteger(value);
+        if (maxInteger == null) {
+            maxInteger = value;
+            minInteger = value;
+            sumInteger = value;
             return;
         }
-        if (value.compareTo(maxLong) > 0) {
-            maxLong = value;
+        if (value.compareTo(maxInteger) > 0) {
+            maxInteger = value;
         }
-        if (value.compareTo(minLong) < 0) {
-            minLong = value;
+        if (value.compareTo(minInteger) < 0) {
+            minInteger = value;
         }
-        sumLong = sumLong.add(value);
+        sumInteger = sumInteger.add(value);
     }
 
     @Override
-    public void updateDouble(BigDecimal value) {
-        super.updateDouble(value);
-        if (maxDouble == null) {
-            maxDouble = value;
-            minDouble = value;
-            sumDouble = value;
+    protected void updateFloat(BigDecimal value) {
+        super.updateFloat(value);
+        if (maxFloat == null) {
+            maxFloat = value;
+            minFloat = value;
+            sumFloat = value;
             return;
         }
-        if (value.compareTo(maxDouble) > 0) {
-            maxDouble = value;
+        if (value.compareTo(maxFloat) > 0) {
+            maxFloat = value;
         }
-        if (value.compareTo(minDouble) < 0) {
-            minDouble = value;
+        if (value.compareTo(minFloat) < 0) {
+            minFloat = value;
         }
-        sumDouble = sumDouble.add(value);
+        sumFloat = sumFloat.add(value);
     }
 
     @Override
-    public void updateString(String string) {
+    protected void updateString(String string) {
         super.updateString(string);
         if (string.length() > longestStringSize) {
             longestStringSize = string.length();
@@ -67,38 +67,43 @@ public class FullStatistics extends Statistics {
         }
     }
 
-    public BigInteger getMaxLong() {
-        return maxLong;
+    @Override
+    public String getSummary() {
+        return StatisticsCollector.getFullStatistics(this);
     }
 
-    public BigInteger getMinLong() {
-        return minLong;
+    public BigInteger getMaxInteger() {
+        return maxInteger;
     }
 
-    public BigInteger getSumLong() {
-        return sumLong;
+    public BigInteger getMinInteger() {
+        return minInteger;
     }
 
-    public BigDecimal getAvgLong() {
-        if (countLong == 0) return BigDecimal.ZERO;
-        return new BigDecimal(sumLong).divide(BigDecimal.valueOf(countLong), 2, RoundingMode.HALF_UP);
+    public BigInteger getSumInteger() {
+        return sumInteger;
     }
 
-    public BigDecimal getMaxDouble() {
-        return maxDouble;
+    public BigDecimal getAvgInteger() {
+        if (countInteger == 0) return BigDecimal.ZERO;
+        return new BigDecimal(sumInteger).divide(BigDecimal.valueOf(countInteger), 2, RoundingMode.HALF_UP);
     }
 
-    public BigDecimal getMinDouble() {
-        return minDouble;
+    public BigDecimal getMaxFloat() {
+        return maxFloat;
     }
 
-    public BigDecimal getSumDouble() {
-        return sumDouble;
+    public BigDecimal getMinFloat() {
+        return minFloat;
     }
 
-    public BigDecimal getAvgDouble() {
-        if (countDouble == 0) return BigDecimal.ZERO;
-        return sumDouble.divide(BigDecimal.valueOf(countDouble), 2,  RoundingMode.HALF_UP);
+    public BigDecimal getSumFloat() {
+        return sumFloat;
+    }
+
+    public BigDecimal getAvgFloat() {
+        if (countFloat == 0) return BigDecimal.ZERO;
+        return sumFloat.divide(BigDecimal.valueOf(countFloat), 2,  RoundingMode.HALF_UP);
     }
 
     public int getLongestStringSize() {

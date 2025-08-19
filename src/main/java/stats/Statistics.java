@@ -1,37 +1,54 @@
 package stats;
 
+import core.TypeClassifier;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
 public class Statistics {
-    protected int countLong;
-    protected int countDouble;
+    protected int countInteger;
+    protected int countFloat;
     protected int countString;
 
     public Statistics() {
-        countLong = 0;
-        countDouble = 0;
+        countInteger = 0;
+        countFloat = 0;
         countString = 0;
     }
 
-    public void updateLong(BigInteger value) {
-        countLong++;
+    public final void updateStats(String line) {
+        Class<?> type = TypeClassifier.getType(line);
+        if (type.equals(BigInteger.class)) {
+            updateInteger(new BigInteger(line));
+        } else if (type.equals(BigDecimal.class)) {
+            updateFloat(new BigDecimal(line));
+        } else if (type.equals(String.class)) {
+            updateString(line);
+        }
     }
 
-    public void updateDouble(BigDecimal value) {
-        countDouble++;
+    public String getSummary() {
+        return StatisticsCollector.getShortStatistics(this);
     }
 
-    public void updateString(String string) {
+    protected void updateInteger(BigInteger value) {
+        countInteger++;
+    }
+
+    protected void updateFloat(BigDecimal value) {
+        countFloat++;
+    }
+
+    protected void updateString(String string) {
         countString++;
     }
 
-    public int getCountLong() {
-        return countLong;
+    public int getCountInteger() {
+        return countInteger;
     }
 
-    public int getCountDouble() {
-        return countDouble;
+    public int getCountFloat() {
+        return countFloat;
     }
 
     public int getCountString() {
