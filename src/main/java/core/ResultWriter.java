@@ -10,12 +10,16 @@ import java.nio.file.StandardOpenOption;
 public class ResultWriter {
     private final Path outputPath;
     private final String prefix;
-    private final boolean appendMode;
 
-    public ResultWriter(Path outputPath, String prefix, boolean appendMode) {
+    public ResultWriter(Path outputPath, String prefix, boolean appendMode) throws IOException {
         this.outputPath = outputPath;
         this.prefix = prefix;
-        this.appendMode = appendMode;
+
+        if (!appendMode) {
+            clearFile("integers.txt");
+            clearFile("floats.txt");
+            clearFile("strings.txt");
+        }
     }
 
     public void write(String line) throws IOException {
@@ -27,12 +31,7 @@ public class ResultWriter {
 
         Path finalPath = outputPath.resolve(prefix + suffix);
         String toWrite = line + System.lineSeparator();
-
-        if (appendMode) {
-            Files.write(finalPath, toWrite.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        } else {
-            Files.write(finalPath, toWrite.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND); // Без append пока не сделал
-        }
+        Files.write(finalPath, toWrite.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
 
     private String getSuffix(Class<?> type) {
@@ -46,5 +45,10 @@ public class ResultWriter {
             return "strings.txt";
         }
         return null;
+    }
+
+    private void clearFile(String suffix) throws IOException {
+        Path finalPath = outputPath.resolve(prefix + suffix);
+        Files.deleteIfExists(finalPath);
     }
 }

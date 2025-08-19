@@ -3,7 +3,6 @@ package core;
 import cli.ArgsProcessor;
 import stats.FullStatistics;
 import stats.Statistics;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Main {
@@ -27,7 +26,7 @@ public class Main {
 
             for (Path inputFIle : parser.getInputFiles()) {
                 FileProcessor fp = new FileProcessor(inputFIle);
-                for (String line : Files.readAllLines(inputFIle)) {
+                for (String line : fp.readLines()) {
                     writer.write(line);
                     if (stats != null) {
                         stats.updateStats(line);
