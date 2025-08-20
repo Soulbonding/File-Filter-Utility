@@ -13,47 +13,23 @@ public class ArgsProcessor {
     private boolean shortStatistics;
     private boolean fullStatistics;
     private List<Path> inputFiles;
+    private boolean isValid = true;
 
-    public ArgsProcessor(String[] args) throws ParseException {
-        Options options = new Options();
-        options.addOption("o", true, "Output directory");
-        options.addOption("p", true, "Prefix for output files");
-        options.addOption("a", false, "Append mode");
-        options.addOption("s", false, "Short statistics");
-        options.addOption("f", false, "Full statistics");
-
+    public ArgsProcessor(String[] args) {
+        Options options = buildOptions();
         CommandLineParser parser = new DefaultParser();
-        CommandLine cmd = parser.parse(options, args);
-        setOutputPath(Path.of(cmd.getOptionValue("o", "")));
-        setPrefix(cmd.getOptionValue("p", ""));
-        setAppendMode(cmd.hasOption("a"));
-        setShortStatistics(cmd.hasOption("s"));
-        setFullStatistics(cmd.hasOption("f"));
-        setInputFiles(cmd.getArgList().stream().map(Path::of).collect(Collectors.toList()));
-    }
-
-    public void setOutputPath(Path outputPath) {
-        this.outputPath = outputPath;
-    }
-
-    public void setPrefix(String prefix) {
-        this.prefix = prefix;
-    }
-
-    public void setAppendMode(boolean appendMode) {
-        this.appendMode = appendMode;
-    }
-
-    public void setShortStatistics(boolean shortStatistics) {
-        this.shortStatistics = shortStatistics;
-    }
-
-    public void setFullStatistics(boolean fullStatistics) {
-        this.fullStatistics = fullStatistics;
-    }
-
-    public void setInputFiles(List<Path> inputFiles) {
-        this.inputFiles = inputFiles;
+        try {
+            CommandLine cmd = parser.parse(options, args);
+            outputPath = Path.of(cmd.getOptionValue("o", ""));
+            prefix = cmd.getOptionValue("p", "");
+            appendMode = cmd.hasOption("a");
+            shortStatistics = cmd.hasOption("s");
+            fullStatistics = cmd.hasOption("f");
+            inputFiles = cmd.getArgList().stream().map(Path::of).collect(Collectors.toList());
+        } catch (ParseException e) {
+            System.err.println(e.getMessage());
+            isValid = false;
+        }
     }
 
     public Path getOutputPath() {
@@ -78,5 +54,24 @@ public class ArgsProcessor {
 
     public List<Path> getInputFiles() {
         return inputFiles;
+    }
+
+    public boolean isValid() {
+        return isValid;
+    }
+
+    public static void printHelp() {
+        HelpFormatter formatter = new HelpFormatter();
+        formatter.printHelp("java -jar file-filter.jar [options] <input files>", buildOptions());
+    }
+
+    private static Options buildOptions() {
+        Options options = new Options();
+        options.addOption("o", true, "Output directory for result files");
+        options.addOption("p", true, "Prefix for output files");
+        options.addOption("a", false, "Enable append mode");
+        options.addOption("s", false, "Show short statistics");
+        options.addOption("f", false, "Show full statistics");
+        return options;
     }
 }

@@ -18,7 +18,7 @@ public class FileProcessor {
         try {
             lines = Files.readAllLines(file);
         } catch (IOException e) {
-            System.out.println("Error while reading the file: " + file.toString());
+            System.err.println("Error while reading the file: " + file);
         }
         return lines;
     }
