@@ -103,7 +103,7 @@ public class FullStatistics extends Statistics {
 
     public BigDecimal getAvgFloat() {
         if (countFloat == 0) return BigDecimal.ZERO;
-        return sumFloat.divide(BigDecimal.valueOf(countFloat), 2,  RoundingMode.HALF_UP);
+        return sumFloat.divide(BigDecimal.valueOf(countFloat), 8,  RoundingMode.HALF_UP);
     }
 
     public int getLongestStringSize() {
