@@ -1,9 +1,7 @@
 import org.junit.jupiter.api.Test;
 import stats.FullStatistics;
 import stats.Statistics;
-import stats.StatisticsCollector;
-
-import java.math.BigInteger;
+import stats.StatisticsFormatter;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -15,7 +13,7 @@ public class StatisticsCollectorTest {
         stats.updateStats("42");
         stats.updateStats("+-232");
         stats.updateStats("+-232");
-        String summary = StatisticsCollector.getShortStatistics(stats);
+        String summary = StatisticsFormatter.formatShortStatistics(stats);
 
         assertTrue(summary.contains("Strings: count = 2"));
         assertTrue(summary.contains("Integers: count = 1"));
@@ -29,7 +27,7 @@ public class StatisticsCollectorTest {
         stats.updateStats("10");
         stats.updateStats("abc");
         stats.updateStats("ab");
-        String summary = StatisticsCollector.getFullStatistics(stats);
+        String summary = StatisticsFormatter.formatFullStatistics(stats);
 
         assertTrue(summary.contains("Integers: count = 2"));
         assertTrue(summary.contains("Integers: min = 10, max = 15, sum = 25, avg = 12.50"));

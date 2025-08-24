@@ -1,30 +1,30 @@
 package core;
 
-import cli.ArgsProcessor;
+import cli.CmdArgProcessor;
 import stats.FullStatistics;
 import stats.Statistics;
 import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
-        ArgsProcessor parser = new ArgsProcessor(args);
-        if (!parser.isValid()) {
-            ArgsProcessor.printHelp();
+        CmdArgProcessor cmdParser = new CmdArgProcessor(args);
+        if (!cmdParser.isValid()) {
+            CmdArgProcessor.printHelp();
             return;
         }
-        if (parser.getInputFiles().isEmpty()) {
+        if (cmdParser.getInputFiles().isEmpty()) {
             System.out.println("No input file(s) provided");
             return;
         }
 
-        ResultWriter writer = new ResultWriter(parser.getOutputPath(), parser.getPrefix(), parser.isAppendMode());
+        ResultWriter writer = new ResultWriter(cmdParser.getOutputPath(), cmdParser.getPrefix(), cmdParser.isAppendMode());
         if (!writer.isPathValid()) {
             return;
         }
 
-        Statistics stats = parser.isFullStatistics() ? new FullStatistics() : new Statistics();
+        Statistics stats = cmdParser.isFullStatistics() ? new FullStatistics() : new Statistics();
 
-        for (Path inputFile : parser.getInputFiles()) {
+        for (Path inputFile : cmdParser.getInputFiles()) {
             FileProcessor fp = new FileProcessor(inputFile);
             for (String line : fp.readLines()) {
                 writer.write(line);

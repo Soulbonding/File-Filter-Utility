@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ArgsProcessor {
+public class CmdArgProcessor {
     private Path outputPath;
     private String prefix;
     private boolean appendMode;
@@ -15,7 +15,7 @@ public class ArgsProcessor {
     private List<Path> inputFiles;
     private boolean isValid = true;
 
-    public ArgsProcessor(String[] args) {
+    public CmdArgProcessor(String[] args) {
         Options options = buildOptions();
         CommandLineParser parser = new DefaultParser();
         try {

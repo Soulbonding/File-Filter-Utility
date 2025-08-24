@@ -1,4 +1,4 @@
-import cli.ArgsProcessor;
+import cli.CmdArgProcessor;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
@@ -9,7 +9,7 @@ public class ArgsProcessorTest {
     @Test
     public void testValidArgs() {
         String[] args = "-s -a -p sample- in1.txt in2.txt".split(" +");
-        ArgsProcessor processor = new ArgsProcessor(args);
+        CmdArgProcessor processor = new CmdArgProcessor(args);
         assertTrue(processor.isValid());
         assertEquals("sample-", processor.getPrefix());
         assertTrue(processor.isAppendMode());
@@ -22,14 +22,14 @@ public class ArgsProcessorTest {
     @Test
     public void testNoArgumentForOptionsWithArgument() {
         String[] args = "-s -a -o -p sample- in1.txt in2.txt".split(" +");
-        ArgsProcessor processor = new ArgsProcessor(args);
+        CmdArgProcessor processor = new CmdArgProcessor(args);
         assertFalse(processor.isValid());
     }
 
     @Test
     public void testUnrecognizedOptions() {
         String[] args = "-s -a -x -p sample- in1.txt in2.txt".split(" +");
-        ArgsProcessor processor = new ArgsProcessor(args);
+        CmdArgProcessor processor = new CmdArgProcessor(args);
         assertFalse(processor.isValid());
     }
 }

@@ -28,7 +28,7 @@ public class Statistics {
     }
 
     public String getSummary() {
-        return StatisticsCollector.getShortStatistics(this);
+        return StatisticsFormatter.formatShortStatistics(this);
     }
 
     protected void updateInteger(BigInteger value) {

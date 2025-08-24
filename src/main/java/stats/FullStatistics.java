@@ -69,7 +69,7 @@ public class FullStatistics extends Statistics {
 
     @Override
     public String getSummary() {
-        return StatisticsCollector.getFullStatistics(this);
+        return StatisticsFormatter.formatFullStatistics(this);
     }
 
     public BigInteger getMaxInteger() {

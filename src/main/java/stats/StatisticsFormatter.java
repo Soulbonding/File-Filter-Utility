@@ -1,16 +1,16 @@
 package stats;
 
-public class StatisticsCollector {
-    public static String getShortStatistics(Statistics stats) {
+public class StatisticsFormatter {
+    public static String formatShortStatistics(Statistics stats) {
         return String.format(
                 "Integers: count = %d\nFloats: count = %d\nStrings: count = %d\n",
                 stats.getCountInteger(), stats.getCountFloat(), stats.getCountString()
         );
     }
 
-    public static String getFullStatistics(FullStatistics stats) {
+    public static String formatFullStatistics(FullStatistics stats) {
         StringBuilder sb = new StringBuilder();
-        sb.append(getShortStatistics(stats)).append("\n");
+        sb.append(formatShortStatistics(stats)).append("\n");
 
         if (stats.getCountInteger() > 0) {
             sb.append(String.format("Integers: min = %s, max = %s, sum = %s, avg = %s\n",
